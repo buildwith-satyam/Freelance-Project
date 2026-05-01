@@ -1,0 +1,116 @@
+<footer class="bg-[#1a365d] text-white py-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="link" class="w-5 h-5 icon-fixed"></i> Quick Links
+                </h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4 icon-fixed"></i>
+                        <a href="about.html" class="footer-link">About Us</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4 icon-fixed"></i>
+                        <a href="membership.html" class="footer-link">Membership</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4 icon-fixed"></i>
+                        <a href="maintenance.html" class="footer-link">Events</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="arrow-right" class="w-4 h-4 icon-fixed"></i>
+                        <a href="maintenance.html" class="footer-link">Rules & Regulations</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5 icon-fixed"></i> Contact Information
+                </h3>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 icon-fixed"></i>
+                    <a href="tel:+912222815189" class="contact-link">022-22815189</a> /
+                    <a href="tel:+912222843703" class="contact-link">022-22843703</a>
+                </p>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-4 h-4 icon-fixed"></i>
+                    <a href="tel:+919004695616" class="contact-link">9004695616</a>
+                </p>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4 icon-fixed"></i>
+                    <a href="mailto:dslibrary1847@gmail.com" class="contact-link">dslibrary1847@gmail.com</a>
+                </p>
+            </div>
+
+            <!-- Opening Hours -->
+            <div>
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-5 h-5 icon-fixed"></i> Opening Hours
+                </h3>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 icon-fixed"></i> Monday - Saturday
+                </p>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="timer" class="w-4 h-4 icon-fixed"></i> 8:00 AM - 9:00 PM
+                </p>
+                <p class="flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4 icon-fixed"></i> Reading Room: 365 Days Open | 13 hrs a days
+                </p>
+            </div>
+        </div>
+
+        <!-- Copyright Section -->
+        <div class="text-center mt-6 pt-6 border-t border-gray-700">
+            <p class="text-sm flex items-center justify-center gap-2">
+                <i data-lucide="copyright" class="w-4 h-4 icon-fixed"></i>
+                &copy; 2026 David Sassoon Library and Reading Room. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Lucide Icons Script -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+    });
+</script>
+
+<style>
+    /* Footer Link Effects */
+    .footer-link {
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+        color: #ffcc00;
+        text-decoration: underline;
+    }
+
+    /* Contact Link Effects */
+    .contact-link {
+        color: white;
+        transition: color 0.3s ease;
+    }
+
+    .contact-link:hover {
+        color: #ffcc00;
+        text-decoration: underline;
+    }
+
+    /* Icon Effects - Same Color */
+    .icon-fixed {
+        color: #ffcc00 !important;
+        transition: transform 0.3s ease;
+    }
+
+    .icon-fixed:hover {
+        transform: scale(1.2);
+    }
+</style>

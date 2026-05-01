@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Membership - David Sassoon Library</title>
+  <link href="./style.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen text-gray-800">
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Membership Plans Section -->
+  <section class="container mx-auto px-4 py-20">
+    <h2 class="text-4xl font-extrabold text-center mb-12 text-gray-800">
+      📚 Membership Plans
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- Membership Card Template -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col justify-between">
+          <!-- Top Content -->
+          <div>
+            <div class="flex items-center mb-4">
+              <i data-lucide="user" class="w-6 h-6 mr-2 text-indigo-600"></i>
+              <h3 class="text-2xl font-semibold">Ordinary Membership</h3>
+            </div>
+            <p id="ordinary_total" class="text-xl text-indigo-700 font-bold">Rs. 7,000/-</p>
+            <ul class="list-disc ml-6 mt-3 space-y-1 text-gray-600">
+              <li id="ordinary_entrance">Entrance – Rs. 1,000/-</li>
+              <li id="ordinary_deposit">Deposit – Rs. 1,000/-</li>
+              <li id="ordinary_annual">Annual Fees – Rs. 5,000/-</li>
+            </ul>
+          </div>
+          <!-- Button -->
+          <button class="mt-6 bg-indigo-600 text-white font-semibold py-2 rounded-lg hover:bg-indigo-700 transition">Join Now</button>
+        </div>
+
+        <!-- Life Membership -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center mb-4">
+              <i data-lucide="award" class="w-6 h-6 mr-2 text-green-600"></i>
+              <h3 class="text-2xl font-semibold">Life Membership</h3>
+            </div>
+            <p class="text-xl text-green-700 font-bold">Rs. 50,000/-</p>
+            <p class="mt-4 text-gray-600">One-time payment for a lifetime of knowledge.</p>
+          </div>
+          <button class="mt-6 bg-green-600 text-white font-semibold py-2 rounded-lg hover:bg-green-700 transition">Join Now</button>
+        </div>
+
+        <!-- Patron Membership -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center mb-4">
+              <i data-lucide="star" class="w-6 h-6 mr-2 text-yellow-500"></i>
+              <h3 class="text-2xl font-semibold">Patron Membership</h3>
+            </div>
+            <p class="text-xl text-yellow-600 font-bold">Rs. 1,00,000/-</p>
+            <p class="mt-4 text-gray-600">Support the library at the highest level.</p>
+          </div>
+          <button class="mt-6 bg-yellow-500 text-white font-semibold py-2 rounded-lg hover:bg-yellow-600 transition">Join Now</button>
+        </div>
+      </div>
+  </section>
+
+  <!-- Membership Admission Section -->
+  <section class="container mx-auto px-4 py-12 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Membership (Offline Mode)</h2>
+      
+      <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8 rounded-r-lg">
+        <h3 class="text-2xl font-semibold mb-4 text-gray-800">Membership Admission Form</h3>
+        <p id="membership_admission_fee" class="text-xl text-gray-700 font-semibold">Rs. 10/-</p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+        <h3 class="text-2xl font-semibold mb-6 text-gray-800">Document Required for Library Admission</h3>
+        <div id="membership_documents_list" class="space-y-4 text-lg">
+          <ul class="space-y-4 text-lg">
+            <li class="flex items-start">
+              <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0"></i>
+              <span class="text-gray-700">Membership form duly filled and signed</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0"></i>
+              <span class="text-gray-700">Aadhar Card</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0"></i>
+              <span class="text-gray-700">Passport / Election ID / Electricity Bill / Telephone Bill</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0"></i>
+              <span class="text-gray-700">Educational qualification Certificate</span>
+            </li>
+            <li class="flex items-start">
+              <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mr-3 mt-1 flex-shrink-0"></i>
+              <span class="text-gray-700">2 passport Size photograph</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Load Header & Footer -->
+  <script src="js/supabase-config.js"></script>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+        lucide.createIcons();
+      });
+
+    fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        lucide.createIcons();
+      });
+
+    // Load membership content from Supabase (REPLACES hardcoded)
+    async function loadMembershipContent() {
+      try {
+        const sections = [
+          { id: 'ordinary_entrance', elementId: 'ordinary_entrance', isHTML: false },
+          { id: 'ordinary_deposit', elementId: 'ordinary_deposit', isHTML: false },
+          { id: 'ordinary_annual', elementId: 'ordinary_annual', isHTML: false },
+          { id: 'membership_admission_fee', elementId: 'membership_admission_fee', isHTML: false },
+          { id: 'membership_documents', elementId: 'membership_documents_list', isHTML: true }
+        ];
+
+        for (const section of sections) {
+          try {
+            const { data, error } = await supabaseClient
+              .from('page_content')
+              .select('content')
+              .eq('page_id', 'membership')
+              .eq('section_id', section.id)
+              .single();
+
+            if (!error && data && data.content) {
+              const element = document.getElementById(section.elementId);
+              if (element) {
+                if (section.isHTML) {
+                  element.innerHTML = data.content;
+                  lucide.createIcons(); // Reinitialize icons after HTML update
+                } else {
+                  element.textContent = data.content;
+                }
+              }
+            }
+          } catch (error) {
+            console.log(`Using default content for ${section.id}`);
+          }
+        }
+      } catch (error) {
+        console.log('Error loading membership content:', error);
+      }
+    }
+
+    lucide.createIcons();
+    loadMembershipContent();
+  </script>
+</body>
+</html>

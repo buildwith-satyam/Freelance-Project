@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>David Sassoon Library - Gallery</title>
+  <link href="./style.css" rel="stylesheet"/>
+  <link rel="icon" href="/images/logo.jpeg" type="image/png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Zoom + shadow effect */
+    .gallery-image {
+      transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.05);
+      filter: brightness(0.85);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background-color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <div id="header"></div>
+
+  <!-- Gallery Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">📸 Library Gallery</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <!-- Gallery Items -->
+        <!-- You can loop this if dynamic -->
+        <div class="gallery-card">
+          <img src="images/image1.jpeg" alt="Library Photo 1" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image3.jpeg" alt="Library Photo 3" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image4.jpeg" alt="Library Photo 4" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image5.jpeg" alt="Library Photo 5" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image6.jpeg" alt="Library Photo 6" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image7.jpeg" alt="Library Photo 7" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image8.jpeg" alt="Library Photo 8" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image9.jpeg" alt="Library Photo 9" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image10.jpeg" alt="Library Photo 10" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image11.jpeg" alt="Library Photo 11" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image12.jpeg" alt="Library Photo 12" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image13.jpeg" alt="Library Photo 13" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image14.jpeg" alt="Library Photo 14" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+        <div class="gallery-card">
+          <img src="images/image15.jpeg" alt="Library Photo 15" class="gallery-image w-full h-48 object-cover"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+        lucide.createIcons();
+      });
+
+    fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        lucide.createIcons();
+      });
+  </script>
+</body>
+</html>

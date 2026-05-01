@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Content - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="../images/logo.jpeg" type="image/png">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-gradient-to-r from-[#1a365d] to-[#234678] text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="flex items-center">
+                        <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                        <span>Back to Dashboard</span>
+                    </a>
+                </div>
+                <h1 class="text-xl font-bold">Edit Content</h1>
+                <div></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <div id="contentArea" class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1a365d] mx-auto"></div>
+                <p class="mt-4 text-gray-600">Loading content...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/content-editor.js"></script>
+    <script>
+        // Get page parameter from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const pageName = urlParams.get('page') || 'index';
+
+        // Page configurations
+        const pageConfigs = {
+            index: {
+                title: 'Home Page',
+                sections: [
+                    { id: 'hero_title', label: 'Hero Title', type: 'text' },
+                    { id: 'hero_subtitle', label: 'Hero Subtitle', type: 'text' },
+                    { id: 'stats_books', label: 'Books Count', type: 'text' },
+                    { id: 'stats_members', label: 'Members Count', type: 'text' },
+                    { id: 'stats_years', label: 'Years of Service', type: 'text' },
+                    { id: 'stats_access', label: 'Hours a Day', type: 'text' }
+                ]
+            },
+            about: {
+                title: 'About Page',
+                sections: [
+                    { id: 'about_intro', label: 'Introduction Paragraph', type: 'textarea' },
+                    { id: 'about_vision', label: 'Vision Statement', type: 'textarea' },
+                    { id: 'president_name', label: 'President Name', type: 'text' },
+                    { id: 'president_message', label: 'President Message', type: 'textarea' }
+                ]
+            },
+            membership: {
+                title: 'Membership Page',
+                sections: [
+                    { id: 'ordinary_entrance', label: 'Ordinary Membership - Entrance Fee', type: 'text' },
+                    { id: 'ordinary_deposit', label: 'Ordinary Membership - Deposit', type: 'text' },
+                    { id: 'ordinary_annual', label: 'Ordinary Membership - Annual Fee', type: 'text' },
+                    { id: 'membership_admission_fee', label: 'Admission Form Fee', type: 'text' },
+                    { id: 'membership_documents', label: 'Required Documents (HTML)', type: 'textarea' }
+                ]
+            },
+            services: {
+                title: 'Services Page',
+                sections: [
+                    { id: 'services_list', label: 'Services Content (HTML)', type: 'textarea' }
+                ]
+            },
+            contact: {
+                title: 'Contact Page',
+                sections: [
+                    { id: 'contact_info', label: 'Contact Information (HTML)', type: 'textarea' }
+                ]
+            }
+        };
+
+        const config = pageConfigs[pageName];
+        if (!config) {
+            document.getElementById('contentArea').innerHTML = '<div class="text-center text-red-600">Page configuration not found</div>';
+        }
+
+        // Check authentication
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            lucide.createIcons();
+
+            // Load and display content
+            await loadContent();
+        })();
+
+        async function loadContent() {
+            const contentArea = document.getElementById('contentArea');
+            let html = `<h2 class="text-2xl font-bold mb-6">${config.title}</h2>`;
+
+            for (const section of config.sections) {
+                const result = await getContent(pageName, section.id);
+                const currentValue = result.content || '';
+
+                html += `
+                    <div class="mb-6 pb-6 border-b border-gray-200">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">${section.label}</label>
+                        ${section.type === 'textarea' 
+                            ? `<textarea id="${section.id}" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none min-h-[150px]" placeholder="Enter ${section.label.toLowerCase()}">${currentValue}</textarea>`
+                            : `<input type="text" id="${section.id}" value="${currentValue}" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none" placeholder="Enter ${section.label.toLowerCase()}">`
+                        }
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="flex gap-4 mt-8">
+                    <button onclick="saveAllContent()" class="bg-[#1a365d] text-white px-6 py-3 rounded-lg hover:bg-[#234678] transition-colors">
+                        Save All Changes
+                    </button>
+                    <a href="dashboard.html" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-400 transition-colors inline-block">
+                        Cancel
+                    </a>
+                </div>
+            `;
+
+            contentArea.innerHTML = html;
+        }
+
+        async function saveAllContent() {
+            const saveBtn = event.target;
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                for (const section of config.sections) {
+                    const element = document.getElementById(section.id);
+                    const value = element.value.trim();
+                    
+                    const result = await saveContent(pageName, section.id, value);
+                    if (!result.success) {
+                        throw new Error(`Failed to save ${section.label}: ${result.error}`);
+                    }
+                }
+
+                alert('Content saved successfully!');
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save All Changes';
+            } catch (error) {
+                alert('Error saving content: ' + error.message);
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save All Changes';
+            }
+        }
+
+        // Make functions available globally
+        window.saveAllContent = saveAllContent;
+    </script>
+</body>
+</html>
+

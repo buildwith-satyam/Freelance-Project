@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Sassoon Library - History</title>
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50">
+    <div id="header"></div>
+
+    <!-- History Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Rich History</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-[#1a365d]"></div>
+                    <div class="space-y-12">
+                        <div class="relative">
+                            <div class="absolute left-1/2 transform -translate-x-1/2 -mt-3 w-6 h-6 rounded-full bg-[#1a365d]"></div>
+                            <div class="ml-8 bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="text-2xl font-bold mb-4">1847 - The Beginning</h3>
+                                <p>A group of young mechanics and foremen of the Royal Mint and Government Dockyard decided to form an association to promote knowledge and learning. The Association's objectives were to set up a library and museum of mechanical models and Architectural designs, as well as to organize lectures and discussions on science and technology.</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute left-1/2 transform -translate-x-1/2 -mt-3 w-6 h-6 rounded-full bg-[#1a365d]"></div>
+                            <div class="mr-8 ml-auto bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="text-2xl font-bold mb-4">1863 - Sir David Sassoon's Contribution</h3>
+                                <p>Sir David Sassoon contributed Rs. 60,000/- towards the Institute's edifice to be built on the Southern Esplanade after the walls of the old Fort were demolished. The building was designed by J Campbell and D E Gostling, overseen by Col. F A Fuller, in the Venetian Gothic style.</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute left-1/2 transform -translate-x-1/2 -mt-3 w-6 h-6 rounded-full bg-[#1a365d]"></div>
+                            <div class="ml-8 bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="text-2xl font-bold mb-4">1870 - Building Completion</h3>
+                                <p>On completion in 1870, the building's façade soon took prime position in the ensemble of buildings that gave a distinctive image to the area in fort known and loved as Kala Ghoda. A commemorative statue of Sir David Sassoon was erected in the foyer, sculpted by T. Woolner.</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute left-1/2 transform -translate-x-1/2 -mt-3 w-6 h-6 rounded-full bg-[#1a365d]"></div>
+                            <div class="mr-8 ml-auto bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="text-2xl font-bold mb-4">1938 - The New Name</h3>
+                                <p>In March 1938, the Sassoon Mechanics Institute was rechristened the David Sassoon Library & Reading Room. The Library also held lectures on topics of national and international importance.</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute left-1/2 transform -translate-x-1/2 -mt-3 w-6 h-6 rounded-full bg-[#1a365d]"></div>
+                            <div class="ml-8 bg-white p-6 rounded-lg shadow-md">
+                                <h3 class="text-2xl font-bold mb-4">Present Day</h3>
+                                <p>Today, the David Sassoon Library is one of the oldest institutions of this type functioning in Mumbai. It serves members of all age groups and professions, being conveniently located in the old business district in Mumbai. The Gardens behind the Library building are actively used for literary programmes, most notably during the Annual Kala Ghoda Art Festival.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('header').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        fetch('footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            lucide.createIcons();
+          });
+      </script>
+</body>
+</html>

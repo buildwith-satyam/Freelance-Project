@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Under Maintenance</title>
+    <link href="./style.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-900 flex flex-col min-h-screen">
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Maintenance Section -->
+    <section
+      class="flex flex-col items-center justify-center flex-grow text-center px-6"
+    >
+      <i data-lucide="construction" class="w-20 h-20 text-yellow-500 mb-6"></i>
+      <h1 class="text-4xl font-extrabold mb-4">
+        This Page is Under Maintenance
+      </h1>
+      <p class="text-lg text-gray-600 mb-8 max-w-xl">
+        We’re working hard to bring you this feature soon. Please check back
+        later!
+      </p>
+      <a
+        href="index.html"
+        class="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white text-lg font-medium rounded-lg shadow hover:bg-blue-800 transition"
+      >
+        <i data-lucide="home" class="w-5 h-5"></i> Go Back Home
+      </a>
+      <br />
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script>
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("header").innerHTML = data;
+          lucide.createIcons();
+        });
+
+      fetch("footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+          lucide.createIcons();
+        });
+    </script>
+  </body>
+</html>

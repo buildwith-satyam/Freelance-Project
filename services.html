@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - David Sassoon Library</title>
+    <link rel="icon" href="images/logo.jpeg" type="image/png">
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-[#1a365d] to-[#234678] text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Services</h1>
+            <p class="text-xl text-gray-200">Comprehensive library services for our members</p>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div id="services_content" class="bg-white rounded-lg shadow-md p-8 space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="clock" class="w-6 h-6 text-[#1a365d] mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Library Hours</h3>
+                            <p class="text-gray-700">Library open all days (365 Days) morning 8 am to 9pm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="book" class="w-6 h-6 text-[#1a365d] mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Books & Magazines</h3>
+                            <p class="text-gray-700">Books/magazines facility</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="wifi" class="w-6 h-6 text-[#1a365d] mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Wi-Fi Facility</h3>
+                            <p class="text-gray-700">Free Wi-Fi facility available for members</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="lock" class="w-6 h-6 text-[#1a365d] mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Locker Facility</h3>
+                            <p class="text-gray-700">Locker facility available for members</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <i data-lucide="tree-pine" class="w-6 h-6 text-[#1a365d] mt-1 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Beautiful Garden</h3>
+                            <p class="text-gray-700">Beautiful Garden for discussion/lunch/walk</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/supabase-config.js"></script>
+    <script>
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('header').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        fetch('footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        // Load services content from Supabase (REPLACES hardcoded)
+        async function loadServicesContent() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('page_content')
+                    .select('content')
+                    .eq('page_id', 'services')
+                    .eq('section_id', 'services_list')
+                    .single();
+
+                if (!error && data && data.content) {
+                    document.getElementById('services_content').innerHTML = data.content;
+                    lucide.createIcons(); // Reinitialize icons after HTML update
+                }
+            } catch (error) {
+                console.log('Using default services content');
+            }
+        }
+
+        loadServicesContent();
+    </script>
+</body>
+</html>
+

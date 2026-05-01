@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Staff - David Sassoon Library</title>
+  <link rel="icon" href="/images/logo.jpeg" type="image/png">
+  <link href="./style.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50">
+
+  <div id="header"></div>
+
+  <!-- Hero Banner -->
+  <section class="relative h-72 bg-cover bg-center" style="background-image: url('images/image3.jpeg')">
+    <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+    <div class="relative container mx-auto px-4 h-full flex items-center justify-center">
+      <h1 class="text-white text-4xl md:text-5xl font-bold text-center">Library Staff</h1>
+    </div>
+  </section>
+
+  <!-- Staff List -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">List of Library Staff</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+
+        <!-- Start Loop for Staff Members -->
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Ms. Pinki Kamble</h3>
+          <p class="text-gray-700">Assistant Librarian</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Hemkant Redkar</h3>
+          <p class="text-gray-700">Staff Peon</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Sunil Bhujbalrao</h3>
+          <p class="text-gray-700">Staff Peon</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Yashwant Patil</h3>
+          <p class="text-gray-700">Staff Peon</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Prasad Amale</h3>
+          <p class="text-gray-700">Supervisor / Office</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Prasad Nakti</h3>
+          <p class="text-gray-700">Staff Peon</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Sachin Gothal</h3>
+          <p class="text-gray-700">Accountant</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Ramesh Gurav</h3>
+          <p class="text-gray-700">Staff Peon</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Vishal Ved</h3>
+          <p class="text-gray-700">Sweeper</p>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-2xl shadow text-center">
+          <h3 class="text-xl font-semibold text-[#1a365d] mb-2">Mr. Umesh Kumar</h3>
+          <p class="text-gray-700">Gardener</p>
+        </div>
+        <!-- End Loop -->
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+        lucide.createIcons();
+      });
+
+    fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+        lucide.createIcons();
+      });
+  </script>
+
+</body>
+</html>

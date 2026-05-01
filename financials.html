@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>David Sassoon Library - Financials</title>
+    <link href="./style.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-blue-900 text-white py-4 mt-4">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-extrabold mb-4">Financial Reports</h1>
+            <p class="text-lg max-w-2xl mx-auto">
+                Download audited financial statements and reports of the David Sassoon
+                Library.
+            </p>
+        </div>
+    </section>
+
+    <!-- Financials Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    Available Reports
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Example PDF link -->
+                    <a href="./pdf/Audited Balance Sheet F.Y. 2024-2025.pdf" download
+                        class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                            <span class="font-medium text-gray-800"
+                                      >Audited Balance Sheet F.Y. 2024-2025</span>
+                        </div>
+                        <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                    </a>
+
+                        <a href="./pdf/Audited Balance Sheet F.Y. 2023-2024.pdf" download
+                            class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                                <span class="font-medium text-gray-800"
+                                                                  >Audited Balance Sheet F.Y. 2023-2024</span>
+                            </div>
+                            <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                        </a>
+
+
+                        <a href="./pdf/Audited Balance Sheet F.Y. 2022-2023.pdf" download
+                            class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                                <span class="font-medium text-gray-800"
+                                                                  >Audited Balance Sheet F.Y. 2022-2023</span>
+                            </div>
+                            <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                        </a>
+
+                        <a href="./pdf/Audited Balance Sheet F.Y. 2021-2022.pdf" download
+                            class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                                <span class="font-medium text-gray-800"
+                                                                  >Audited Balance Sheet F.Y. 2021-2022</span>
+                            </div>
+                            <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                        </a>
+
+
+                    <a href="./pdf/Audited Balance Sheet F.Y. 2020-2021.pdf" download
+                        class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                            <span class="font-medium text-gray-800"
+                  >Audited Balance Sheet F.Y. 2020-2021</span>
+                        </div>
+                        <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                    </a>
+
+                        <a href="./pdf/173rd Annual Report 2025.pdf" download
+                        class="flex items-center justify-between bg-white p-4 rounded-lg shadow hover:bg-gray-100 transition">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                            <span class="font-medium text-gray-800"
+                  >173rd Annual General Meeting 2025</span>
+                        </div>
+                        <i data-lucide="download" class="w-5 h-5 text-gray-600"></i>
+                    </a>
+
+                     
+                       
+
+                    
+
+                    <!-- You can add more PDFs like this -->
+                 
+                  
+                  
+
+                
+
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script>
+        fetch("header.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("header").innerHTML = data;
+          lucide.createIcons();
+        });
+
+      fetch("footer.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("footer").innerHTML = data;
+          lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

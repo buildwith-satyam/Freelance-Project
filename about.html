@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Sassoon Library - About</title>
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-blue-900 text-white py-4 mt-4">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-extrabold mb-4">About David Sassoon Library</h1>
+            <p class="text-lg max-w-2xl mx-auto">A historic library standing as a beacon of knowledge and heritage in Mumbai since 1847.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">A Brief History</h2>
+                <div class="prose lg:prose-xl mx-auto">
+                    <p class="mb-6">
+                        In <strong>1847</strong>, a group of young mechanics and foremen of the <em>Royal Mint and Government Dockyard</em> formed an association to promote knowledge and learning. Their mission was to establish a library and a museum, dedicated to mechanical models and architectural designs.
+                    </p>
+
+                    <!-- Timeline Section -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-2">1863 - A Generous Contribution</h3>
+                            <p>Sir David Sassoon, a renowned banker and philanthropist, donated ₹60,000 to establish the library on the Southern Esplanade.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-2">1870 - Architectural Marvel</h3>
+                            <p>The stunning Venetian Gothic structure was completed, soon becoming a landmark in Mumbai’s <strong>Kala Ghoda</strong> district.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-2">1938 - Library Expansion</h3>
+                            <p>The institute was officially renamed the <strong>David Sassoon Library & Reading Room</strong>, continuing its mission of knowledge-sharing.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-2">Today - A Timeless Treasure</h3>
+                            <p>Now one of Mumbai’s oldest institutions, the library serves students, professionals, and literature lovers, also hosting events like the <strong>Kala Ghoda Arts Festival</strong>.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-12 mb-4">Our Vision</h3>
+                    <p class="mb-6">To be a hub of intellectual growth, embracing modern technologies while preserving our rich heritage.</p>
+
+                    <!-- President Section -->
+                    <h3 class="text-2xl font-bold mt-12 mb-4">From the Desk of the President</h3>
+                    <div class="bg-white p-6 rounded-lg shadow-md my-6 flex items-center">
+                        <!-- <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="President" class="w-20 h-20 rounded-full mr-6"> -->
+                        <div>
+                            <h4 class="text-xl font-bold">Mr. Hemant P. Bhalekar</h4>
+                            <p class="text-gray-600">President</p>
+                        </div>
+                    </div>
+                    <blockquote class="italic border-l-4 border-blue-500 pl-4 text-gray-700">
+                        "We are committed to preserving our rich heritage while embracing modern technologies to serve our community better."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script>
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('header').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        fetch('footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            lucide.createIcons();
+          });
+      </script>
+
+</body>
+</html>

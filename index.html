@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Sassoon Library - Home</title>
+    <link rel="icon" href="images/logo.jpeg" type="image/png">
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[500px] bg-cover bg-center" style="background-image: url('images/image3.jpeg')">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative container mx-auto px-4 h-full flex items-center justify-center">
+            <div class="text-center text-white">
+                <h2 id="hero_title" class="text-5xl font-bold mb-4">Welcome to Our Library</h2>
+                <p id="hero_subtitle" class="text-xl mb-8">Established in 1847 - A Legacy of Learning and Knowledge</p>
+                <a href="membership.html" class="bg-[#1a365d] text-white px-8 py-3 rounded-lg hover:bg-[#234678] transition-colors">
+                    Become a Member
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <i data-lucide="book" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                    <h3 id="stats_books" class="text-2xl font-bold">50,000+</h3>
+                    <p class="text-gray-600">Books Collection</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <i data-lucide="users" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                    <h3 id="stats_members" class="text-2xl font-bold">5,000+</h3>
+                    <p class="text-gray-600">Active Members</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <i data-lucide="clock" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                    <h3 id="stats_years" class="text-2xl font-bold">175+</h3>
+                    <p class="text-gray-600">Years of Service</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <i data-lucide="book-open" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                    <h3 id="stats_access" class="text-2xl font-bold">13 hrs</h3>
+                    <p class="text-gray-600">Hours a Day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News / Announcements Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">News / Announcements</h2>
+            <div id="announcements_container" class="max-w-4xl mx-auto space-y-6">
+                <!-- Default hardcoded announcement -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Latest Library Updates</h3>
+                    <p class="text-gray-700">Stay tuned for the latest news and announcements from David Sassoon Library.</p>
+                    <p class="text-sm text-gray-500 mt-2">Updated regularly</p>
+                </div>
+                <!-- Editable announcements will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Events -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Upcoming Events</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511649475669-e288648b2339?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kala Ghoda Art Festival" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kala Ghoda Art Festival 2025</h3>
+                        <p class="text-gray-600 mb-4">Join us for the annual celebration of art and culture.</p>
+                        <a href="maintenance.html" class="text-[#1a365d] hover:text-[#234678] font-medium">Learn More →</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Library Foundation Day" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Library Foundation Day 2025</h3>
+                        <p class="text-gray-600 mb-4">Celebrating 176 years of knowledge and learning.</p>
+                        <a href="maintenance.html" class="text-[#1a365d] hover:text-[#234678] font-medium">Learn More →</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book Launch" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Book Launch</h3>
+                        <p class="text-gray-600 mb-4">Join us for exciting new book launches and author meets.</p>
+                        <a href="maintenance.html" class="text-[#1a365d] hover:text-[#234678] font-medium">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Timing Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Office Timing / Circulation Timing</h2>
+            <div class="max-w-2xl mx-auto bg-gray-50 rounded-lg shadow-md p-8">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                        <span class="font-semibold text-gray-800">Monday to Friday</span>
+                        <span class="text-gray-600">10:00 AM to 6:00 PM</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                        <span class="font-semibold text-gray-800">Saturday</span>
+                        <span class="text-gray-600">10:00 AM to 2:00 PM</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <span class="font-semibold text-gray-800">Sunday & Holiday</span>
+                        <span class="text-gray-600">Closed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/supabase-config.js"></script>
+    <script>
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('header').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        fetch('footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        // Load content from Supabase (REPLACES hardcoded content)
+        async function loadPageContent() {
+            const sections = [
+                { id: 'hero_title', elementId: 'hero_title', isHTML: false },
+                { id: 'hero_subtitle', elementId: 'hero_subtitle', isHTML: false },
+                { id: 'stats_books', elementId: 'stats_books', isHTML: false },
+                { id: 'stats_members', elementId: 'stats_members', isHTML: false },
+                { id: 'stats_years', elementId: 'stats_years', isHTML: false },
+                { id: 'stats_access', elementId: 'stats_access', isHTML: false }
+            ];
+
+            for (const section of sections) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('page_content')
+                        .select('content')
+                        .eq('page_id', 'index')
+                        .eq('section_id', section.id)
+                        .single();
+
+                    if (!error && data && data.content) {
+                        const element = document.getElementById(section.elementId);
+                        if (element) {
+                            if (section.isHTML) {
+                                element.innerHTML = data.content;
+                            } else {
+                                element.textContent = data.content;
+                            }
+                        }
+                    }
+                } catch (error) {
+                    // Content not found in database, keep default
+                    console.log(`Using default content for ${section.id}`);
+                }
+            }
+        }
+
+        // Load events from Supabase
+        async function loadEvents() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('events')
+                    .select('*')
+                    .order('event_date', { ascending: true })
+                    .limit(3);
+
+                if (!error && data && data.length > 0) {
+                    const eventsContainer = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-3.gap-8');
+                    if (eventsContainer) {
+                        eventsContainer.innerHTML = data.map(event => `
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                                <img src="${event.image_url || 'https://images.unsplash.com/photo-1511649475669-e288648b2339?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'}" alt="${event.title}" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">${event.title}</h3>
+                                    <p class="text-gray-600 mb-4">${event.description || ''}</p>
+                                    <a href="${event.link_url || 'maintenance.html'}" class="text-[#1a365d] hover:text-[#234678] font-medium">Learn More →</a>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.log('Error loading events:', error);
+            }
+        }
+
+        // Load announcements from Supabase (REPLACES hardcoded)
+        async function loadAnnouncements() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('announcements')
+                    .select('*')
+                    .eq('is_active', true)
+                    .order('publish_date', { ascending: false })
+                    .limit(5);
+
+                const container = document.getElementById('announcements_container');
+                if (!container) return;
+
+                if (!error && data && data.length > 0) {
+                    // Replace hardcoded with database content
+                    container.innerHTML = data.map(announcement => `
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg shadow-md">
+                            <h3 class="text-xl font-semibold mb-2 text-gray-800">${announcement.title}</h3>
+                            <p class="text-gray-700">${announcement.content || ''}</p>
+                            ${announcement.publish_date ? `<p class="text-sm text-gray-500 mt-2">Published: ${new Date(announcement.publish_date).toLocaleDateString()}</p>` : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    // Keep default if no announcements in database
+                    console.log('No announcements found, showing default');
+                }
+            } catch (error) {
+                console.log('Error loading announcements:', error);
+            }
+        }
+
+        // Initialize content loading
+        loadPageContent();
+        loadEvents();
+        loadAnnouncements();
+      </script>
+</body>
+</html>

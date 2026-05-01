@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - David Sassoon Library</title>
+    <link rel="icon" href="images/logo.jpeg" type="image/png">
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-[#1a365d] to-[#234678] text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Collections</h1>
+            <p class="text-xl text-gray-200">Explore our extensive collection of books and periodicals</p>
+        </div>
+    </section>
+
+    <!-- Books Collection Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">Books Collection</h2>
+                
+                <div id="collections_content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <!-- Default hardcoded collections -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <i data-lucide="book" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">English</h3>
+                        <p class="text-gray-600">Extensive collection of English literature</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <i data-lucide="book" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Marathi</h3>
+                        <p class="text-gray-600">Rich collection of Marathi books</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <i data-lucide="book" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Hindi</h3>
+                        <p class="text-gray-600">Comprehensive Hindi literature</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <i data-lucide="book" class="w-12 h-12 text-[#1a365d] mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Gujarati</h3>
+                        <p class="text-gray-600">Vast collection of Gujarati books</p>
+                    </div>
+                </div>
+
+                <!-- Periodical Section -->
+                <div class="bg-white rounded-lg shadow-md p-8 mb-12">
+                    <h3 class="text-2xl font-semibold mb-6">Periodical Section</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">Newspapers</h4>
+                            <p class="text-gray-700">Daily newspapers from various publications</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">Magazines</h4>
+                            <p class="text-gray-700">Monthly and weekly magazines covering various topics</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">Diwali Magazines</h4>
+                            <p class="text-gray-700">Special Diwali issue magazines collection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Search Module -->
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-semibold mb-6">Search Books</h3>
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="Search by title, author, or ISBN..." 
+                                class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none"
+                            >
+                            <select 
+                                id="languageFilter" 
+                                class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none"
+                            >
+                                <option value="">All Languages</option>
+                                <option value="English">English</option>
+                                <option value="Marathi">Marathi</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Gujarati">Gujarati</option>
+                            </select>
+                            <button 
+                                onclick="searchBooks()" 
+                                class="bg-[#1a365d] text-white px-8 py-3 rounded-lg hover:bg-[#234678] transition-colors"
+                            >
+                                <i data-lucide="search" class="w-5 h-5 inline mr-2"></i>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Results -->
+                    <div id="searchResults" class="mt-6">
+                        <p class="text-gray-600 text-center">Enter keywords to search for books</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/supabase-config.js"></script>
+    <script>
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('header').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        fetch('footer.html')
+          .then(response => response.text())
+          .then(data => {
+            document.getElementById('footer').innerHTML = data;
+            lucide.createIcons();
+          });
+
+        // Load collections content from Supabase
+        async function loadCollectionsContent() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('page_content')
+                    .select('content')
+                    .eq('page_id', 'collections')
+                    .eq('section_id', 'collections_list')
+                    .single();
+
+                if (!error && data && data.content) {
+                    const editableDiv = document.createElement('div');
+                    editableDiv.className = 'bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg shadow-md mb-6';
+                    editableDiv.innerHTML = '<strong>Updated Collections:</strong><br>' + data.content;
+                    document.getElementById('collections_content').parentElement.insertBefore(editableDiv, document.getElementById('collections_content'));
+                }
+            } catch (error) {
+                console.log('Using default collections content');
+            }
+        }
+
+        // Search books function
+        async function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const language = document.getElementById('languageFilter').value;
+            const resultsDiv = document.getElementById('searchResults');
+
+            if (!searchTerm && !language) {
+                resultsDiv.innerHTML = '<p class="text-gray-600 text-center">Please enter a search term or select a language</p>';
+                return;
+            }
+
+            resultsDiv.innerHTML = '<div class="text-center"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1a365d] mx-auto"></div><p class="mt-4">Searching...</p></div>';
+
+            try {
+                let query = supabaseClient
+                    .from('books')
+                    .select('*')
+                    .limit(50);
+
+                if (searchTerm) {
+                    query = query.or(`title.ilike.%${searchTerm}%,author.ilike.%${searchTerm}%,isbn.ilike.%${searchTerm}%`);
+                }
+
+                if (language) {
+                    query = query.eq('language', language);
+                }
+
+                const { data, error } = await query;
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    resultsDiv.innerHTML = '<p class="text-gray-600 text-center">No books found. Please try different search terms.</p>';
+                    return;
+                }
+
+                resultsDiv.innerHTML = `
+                    <div class="mb-4">
+                        <p class="text-gray-700"><strong>Found ${data.length} book(s)</strong></p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${data.map(book => `
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <h4 class="text-lg font-semibold mb-2">${book.title}</h4>
+                                <p class="text-gray-600 text-sm mb-1"><strong>Author:</strong> ${book.author || 'N/A'}</p>
+                                <p class="text-gray-600 text-sm mb-1"><strong>Language:</strong> ${book.language || 'N/A'}</p>
+                                ${book.isbn ? `<p class="text-gray-600 text-sm mb-1"><strong>ISBN:</strong> ${book.isbn}</p>` : ''}
+                                <p class="text-sm mt-2">
+                                    <span class="px-2 py-1 rounded ${book.availability_status === 'available' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                        ${book.availability_status || 'available'}
+                                    </span>
+                                </p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                lucide.createIcons();
+            } catch (error) {
+                resultsDiv.innerHTML = `<p class="text-red-600 text-center">Error searching books: ${error.message}</p>`;
+            }
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('searchInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+
+        loadCollectionsContent();
+    </script>
+</body>
+</html>
+

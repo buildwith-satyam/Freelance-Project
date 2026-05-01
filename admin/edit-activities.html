@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Activities - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="../images/logo.jpeg" type="image/png">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-gradient-to-r from-[#1a365d] to-[#234678] text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="dashboard.html" class="flex items-center">
+                    <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <h1 class="text-xl font-bold">Manage Activities</h1>
+                <button onclick="showAddForm()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition-colors">
+                    <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>
+                    Add Activity
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <div id="activityForm" class="hidden bg-white rounded-lg shadow-md p-8 mb-8">
+            <h2 id="formTitle" class="text-2xl font-bold mb-6">Add New Activity</h2>
+            <form id="formElement" class="space-y-4">
+                <input type="hidden" id="activityId">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <input type="text" id="activityTitle" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea id="activityDescription" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none min-h-[150px]"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Event Date</label>
+                    <input type="date" id="activityDate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Image URLs (one per line)</label>
+                    <textarea id="activityImages" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none min-h-[100px]"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Video URLs or Embed Codes (one per line)</label>
+                    <textarea id="activityVideos" placeholder="https://example.com/video.mp4&#10;OR&#10;&lt;iframe src='...'&gt;&lt;/iframe&gt;" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1a365d] focus:border-transparent outline-none min-h-[100px]"></textarea>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" class="bg-[#1a365d] text-white px-6 py-3 rounded-lg hover:bg-[#234678] transition-colors">Save</button>
+                    <button type="button" onclick="hideForm()" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-400 transition-colors">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="activitiesList" class="bg-white rounded-lg shadow-md p-8">
+            <div class="text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1a365d] mx-auto"></div>
+                <p class="mt-4 text-gray-600">Loading activities...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script>
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            lucide.createIcons();
+            await loadActivities();
+        })();
+
+        async function loadActivities() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('activities')
+                    .select('*')
+                    .order('event_date', { ascending: false });
+
+                if (error) throw error;
+
+                const listDiv = document.getElementById('activitiesList');
+                if (!data || data.length === 0) {
+                    listDiv.innerHTML = '<p class="text-center text-gray-600">No activities found. Click "Add Activity" to create one.</p>';
+                    return;
+                }
+
+                listDiv.innerHTML = `
+                    <h2 class="text-2xl font-bold mb-6">Activities (${data.length})</h2>
+                    <div class="space-y-4">
+                        ${data.map(item => {
+                            const imageCount = item.images ? (Array.isArray(item.images) ? item.images.length : 0) : 0;
+                            const videoCount = item.videos ? (Array.isArray(item.videos) ? item.videos.length : 0) : 0;
+                            return `
+                                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                                    <div class="flex justify-between items-start">
+                                        <div class="flex-1">
+                                            <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+                                            <p class="text-gray-600 mb-2">${item.description || ''}</p>
+                                            <p class="text-sm text-gray-500">Date: ${item.event_date || 'Not set'}</p>
+                                            ${imageCount > 0 ? `<p class="text-sm text-blue-600">${imageCount} image(s)</p>` : ''}
+                                            ${videoCount > 0 ? `<p class="text-sm text-blue-600">${videoCount} video(s)</p>` : ''}
+                                        </div>
+                                        <div class="flex gap-2 ml-4">
+                                            <button onclick="editActivity(${item.id})" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                                <i data-lucide="edit" class="w-4 h-4"></i>
+                                            </button>
+                                            <button onclick="deleteActivity(${item.id})" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+
+                lucide.createIcons();
+            } catch (error) {
+                document.getElementById('activitiesList').innerHTML = `<div class="text-red-600">Error: ${error.message}</div>`;
+            }
+        }
+
+        function showAddForm() {
+            document.getElementById('activityForm').classList.remove('hidden');
+            document.getElementById('formTitle').textContent = 'Add New Activity';
+            document.getElementById('formElement').reset();
+            document.getElementById('activityId').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideForm() {
+            document.getElementById('activityForm').classList.add('hidden');
+        }
+
+        async function editActivity(id) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('activities')
+                    .select('*')
+                    .eq('id', id)
+                    .single();
+
+                if (error) throw error;
+
+                document.getElementById('activityId').value = data.id;
+                document.getElementById('activityTitle').value = data.title || '';
+                document.getElementById('activityDescription').value = data.description || '';
+                document.getElementById('activityDate').value = data.event_date || '';
+                document.getElementById('activityImages').value = data.images ? (Array.isArray(data.images) ? data.images.join('\n') : '') : '';
+                document.getElementById('activityVideos').value = data.videos ? (Array.isArray(data.videos) ? data.videos.join('\n') : '') : '';
+                document.getElementById('formTitle').textContent = 'Edit Activity';
+                document.getElementById('activityForm').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                alert('Error loading activity: ' + error.message);
+            }
+        }
+
+        async function deleteActivity(id) {
+            if (!confirm('Are you sure you want to delete this activity?')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('activities')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                await loadActivities();
+            } catch (error) {
+                alert('Error deleting activity: ' + error.message);
+            }
+        }
+
+        document.getElementById('formElement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById('activityId').value;
+            const imagesText = document.getElementById('activityImages').value.trim();
+            const videosText = document.getElementById('activityVideos').value.trim();
+            
+            const images = imagesText ? imagesText.split('\n').filter(url => url.trim()) : [];
+            const videos = videosText ? videosText.split('\n').filter(video => video.trim()) : [];
+
+            const activityData = {
+                title: document.getElementById('activityTitle').value,
+                description: document.getElementById('activityDescription').value,
+                event_date: document.getElementById('activityDate').value || null,
+                images: images.length > 0 ? images : null,
+                videos: videos.length > 0 ? videos : null,
+                updated_at: new Date().toISOString()
+            };
+
+            try {
+                if (id) {
+                    const { error } = await supabaseClient
+                        .from('activities')
+                        .update(activityData)
+                        .eq('id', id);
+                    if (error) throw error;
+                } else {
+                    const { error } = await supabaseClient
+                        .from('activities')
+                        .insert([activityData]);
+                    if (error) throw error;
+                }
+
+                hideForm();
+                await loadActivities();
+            } catch (error) {
+                alert('Error saving activity: ' + error.message);
+            }
+        });
+
+        window.showAddForm = showAddForm;
+        window.hideForm = hideForm;
+        window.editActivity = editActivity;
+        window.deleteActivity = deleteActivity;
+    </script>
+</body>
+</html>
+

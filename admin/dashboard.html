@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - David Sassoon Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" href="../images/logo.jpeg" type="image/png">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-gradient-to-r from-[#1a365d] to-[#234678] text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <img src="../images/logo.jpeg" alt="Library Logo" class="w-12 h-12 rounded-full border-2 border-white">
+                    <div>
+                        <h1 class="text-xl font-bold">Admin Dashboard</h1>
+                        <p class="text-sm text-gray-300">David Sassoon Library</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="adminEmail" class="text-sm"></span>
+                    <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors">
+                        <i data-lucide="log-out" class="w-4 h-4 inline mr-2"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Content Management</h2>
+            <p class="text-gray-600">Manage and edit website content</p>
+        </div>
+
+        <!-- Pages Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Home Page -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="home" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Home Page
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Edit hero section, stats, and events</p>
+                <a href="edit-content.html?page=index" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Edit Content
+                </a>
+            </div>
+
+            <!-- About Page -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="info" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        About Page
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Edit history, vision, and president message</p>
+                <a href="edit-content.html?page=about" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Edit Content
+                </a>
+            </div>
+
+            <!-- Events -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="calendar" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Events
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Manage upcoming events</p>
+                <a href="edit-events.html" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Manage Events
+                </a>
+            </div>
+
+            <!-- Announcements -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="megaphone" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        News / Announcements
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Manage news and announcements</p>
+                <a href="edit-announcements.html" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Manage Announcements
+                </a>
+            </div>
+
+            <!-- Membership Page -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="user-plus" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Membership Page
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Edit membership content</p>
+                <a href="edit-content.html?page=membership" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Edit Content
+                </a>
+            </div>
+
+            <!-- Services Page -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="briefcase" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Services Page
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Edit services content</p>
+                <a href="edit-content.html?page=services" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Edit Content
+                </a>
+            </div>
+
+            <!-- Contact Page -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="phone" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Contact Page
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Edit contact information</p>
+                <a href="edit-content.html?page=contact" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Edit Content
+                </a>
+            </div>
+
+            <!-- Staff -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="users" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Staff
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Manage staff information</p>
+                <a href="edit-staff.html" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Manage Staff
+                </a>
+            </div>
+
+            <!-- Activities -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="calendar" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Activities
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">Manage library activities and events</p>
+                <a href="edit-activities.html" class="block w-full bg-[#1a365d] text-white text-center py-2 rounded-lg hover:bg-[#234678] transition-colors">
+                    Manage Activities
+                </a>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                        <i data-lucide="link" class="w-5 h-5 mr-2 text-[#1a365d]"></i>
+                        Quick Links
+                    </h3>
+                </div>
+                <p class="text-gray-600 mb-4">View website pages</p>
+                <div class="space-y-2">
+                    <a href="../index.html" target="_blank" class="block w-full bg-gray-200 text-gray-800 text-center py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                        View Home
+                    </a>
+                    <a href="../about.html" target="_blank" class="block w-full bg-gray-200 text-gray-800 text-center py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                        View About
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/supabase-config.js"></script>
+    <script>
+        // Check authentication
+        (async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Display user email
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (user) {
+                document.getElementById('adminEmail').textContent = user.email;
+            }
+
+            // Initialize icons
+            lucide.createIcons();
+        })();
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        // Listen for auth changes
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (!session) {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>
+
